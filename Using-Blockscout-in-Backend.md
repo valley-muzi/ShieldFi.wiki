@@ -1,4 +1,3 @@
-`
 // services/blockscout.service.js
 import 'dotenv/config';
 const ROOT = process.env.BLOCKSCOUT_ROOT || 'https://eth-sepolia.blockscout.com/'; // Default: Sepolia network
@@ -7,8 +6,11 @@ const ROOT = process.env.BLOCKSCOUT_ROOT || 'https://eth-sepolia.blockscout.com/
 async function safeJson(res) {
   const ct = res.headers.get('content-type') || '';
   const txt = await res.text();
-  try { return ct.includes('json') ? JSON.parse(txt) : { nonjson: true, text: txt }; }
-  catch { return { nonjson: true, text: txt }; }
+  try { 
+    return ct.includes('json') ? JSON.parse(txt) : { nonjson: true, text: txt }; 
+  } catch { 
+    return { nonjson: true, text: txt }; 
+  }
 }
 
 // Transaction info lookup (try v2 first, then fallback to v1)
@@ -58,6 +60,3 @@ async function validateTransactionBlockscout(txHash) {
   // Step 4. Return validation result
   return { valid: true, blockNumber: parseInt(receipt.result.blockNumber, 16) };
 }
-
-
-`
