@@ -1,3 +1,4 @@
+<pre><code>
 import { NexusSDK } from '@avail-project/nexus-core';
 
 export const nexusSDK = new NexusSDK({ network: 'testnet' });
@@ -86,3 +87,6 @@ const handleConnect = async () => {
     await connect(window.ethereum);
   }
 };
+
+
+</code></pre>
