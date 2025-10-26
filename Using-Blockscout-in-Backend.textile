@@ -1,3 +1,4 @@
+<pre><code>
 // services/blockscout.service.js
 import 'dotenv/config';
 const ROOT = process.env.BLOCKSCOUT_ROOT || 'https://eth-sepolia.blockscout.com/'; // Default: Sepolia network
@@ -60,3 +61,7 @@ async function validateTransactionBlockscout(txHash) {
   // Step 4. Return validation result
   return { valid: true, blockNumber: parseInt(receipt.result.blockNumber, 16) };
 }
+
+
+
+</code></pre>
