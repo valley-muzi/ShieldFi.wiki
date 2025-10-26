@@ -1,0 +1,88 @@
+import { NexusSDK } from '@avail-project/nexus-core';
+
+export const nexusSDK = new NexusSDK({ network: 'testnet' });
+
+export function isInitialized() {
+    return nexusSDK.isInitialized();
+}
+
+export async function initializeWithProvider(provider: any) {
+    if (!provider) throw new Error('No EIP-1193 provider (e.g., MetaMask) found');
+    
+    if (nexusSDK.isInitialized()) return;
+   
+    await nexusSDK.initialize(provider);
+}
+
+export async function deinit() {
+    if (!nexusSDK.isInitialized()) return;
+   
+    await nexusSDK.deinit();
+}
+
+
+import { useNexus } from '@avail-project/nexus-widgets';
+import { BridgeButton } from '@avail-project/nexus-widgets';
+
+// Inside the component
+const { provider, sdk, isSdkInitialized } = useNexus();
+
+// Bridge execution part
+<BridgeButton
+  prefill={{
+    chainId: 11155420, // Optimism Sepolia
+    token: 'ETH',
+    amount: '0.001'
+  }}
+>
+  {({ onClick, isLoading }) => (
+    <Button
+      onClick={() => {
+        onClick();
+      }}
+      disabled={isLoading}
+    >
+      {isLoading ? 'Bridging...' : 'Start Bridge'}
+    </Button>
+  )}
+</BridgeButton>
+
+
+import { useNexus } from '@avail-project/nexus-widgets';
+import { TransferButton } from '@avail-project/nexus-widgets';
+
+// Inside the component
+const { provider } = useNexus();
+
+// Swap execution part
+<TransferButton
+  prefill={{
+    chainId: 11155111, // Sepolia
+    token: 'ETH',
+    amount: '0.0015',
+    recipient: '0x2784177671da5525461296a2f170009339e92dc2'
+  }}
+>
+  {({ onClick, isLoading }) => (
+    <Button
+      onClick={() => {
+        onClick();
+      }}
+      disabled={isLoading}
+    >
+      {isLoading ? 'Swapping...' : 'Start Swap'}
+    </Button>
+  )}
+</TransferButton>
+
+
+import { useNexus } from '@avail-project/nexus-widgets';
+
+const { connect, disconnect, isConnected, walletAddress } = useNexus();
+
+// Connect function
+const handleConnect = async () => {
+  if (window.ethereum) {
+    await connect(window.ethereum);
+  }
+};
